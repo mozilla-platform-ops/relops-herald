@@ -58,13 +58,18 @@ scoped to the repos the app is installed on, and the dispatch endpoint needs
 - **`ronin_puppet`** — not required for the POC. The reporter's own steps (diff,
   PR lookup) use ronin's built-in `github.token`. Harmless to leave installed.
 
+Herald's ingest workflow also uses the app to push generated changelogs. Set
+the `HERALD_APP_CLIENT_ID` Actions variable and `HERALD_APP_PRIVATE_KEY` secret
+on `relops-herald`. Its `main` branch protection must allow
+`relops-herald-dispatch` to bypass the pull request requirement.
+
 ## Notes / decisions
 
 - Security review approved by Clovis Foji; transfer + install orchestrated by
   Chris Brentano (ctb). `markco` granted app-manager privileges.
 - **Decision (2026-07-13):** app must be installed on `relops-herald` (the
   dispatch target). Installing on ronin_puppet alone does not enable dispatch.
-- Scoped to dispatch-only: Contents:write is the sole functional permission the
-  POC needs. Webhook/PR-read deferred until there is a service to consume them.
+- Contents:write covers the dispatch and changelog push. Webhook subscriptions
+  are deferred until there is a service to consume them.
 - **TODO:** fill in the App ID / Client ID / private-key location above so the
   ronin reporter workflow can be configured to authenticate as this app.

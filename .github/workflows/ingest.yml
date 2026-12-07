@@ -8,9 +8,8 @@ on:
   repository_dispatch:
     types: [herald-change]
 
-# Needed to push the rendered changelogs back to this repo.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   # Serialize commits so concurrent dispatches don't race on the same files.
@@ -22,6 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-python@v5
         with:
@@ -41,6 +42,7 @@ jobs:
         run: python -m herald --event "$RUNNER_TEMP/event.json" --root .
 
       - name: Commit rendered changelogs
+        id: commit
         env:
           SUBJECT: ${{ github.event.client_payload.event.commit_subject }}
           SHA: ${{ github.event.client_payload.event.commit_sha }}
@@ -52,5 +54,24 @@ jobs:
             echo "No changes to commit (event already ingested)."
           else
             git commit -m "herald: ${SUBJECT}" -m "Source commit: ${SHA}"
-            git push
+            printf 'created=true\n' >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Mint changelog push token
+        id: push-token
+        if: steps.commit.outputs.created == 'true'
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        with:
+          client-id: ${{ vars.HERALD_APP_CLIENT_ID }}
+          private-key: ${{ secrets.HERALD_APP_PRIVATE_KEY }}
+          permission-contents: write
+
+      - name: Push rendered changelogs
+        if: steps.commit.outputs.created == 'true'
+        env:
+          HERALD_PUSH_TOKEN: ${{ steps.push-token.outputs.token }}
+        run: |
+          credential=$(printf 'x-access-token:%s' "$HERALD_PUSH_TOKEN" | base64 -w0)
+          printf '::add-mask::%s\n' "$credential"
+          export HERALD_GIT_AUTH="Authorization: Basic $credential"
+          git --config-env=http.https://github.com/.extraheader=HERALD_GIT_AUTH push

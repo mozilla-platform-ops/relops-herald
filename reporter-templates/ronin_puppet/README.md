@@ -22,12 +22,14 @@ the three scripts in `.github/herald/` (matches the paths in `report.yml`).
 1. **Secrets on `ronin_puppet`:**
    - `HERALD_APP_ID` and `HERALD_APP_PRIVATE_KEY` — the `relops-herald-dispatch`
      app's ID and private key (for the dispatch).
-   - `ANTHROPIC_API_KEY` — used by `summarize.py` to call Claude. If unset, the
-     summary step fails gracefully into an error-shaped `ai_summary` and the
-     change still flows as a stub (the AI-failure path). Change the model via
-     the `MODEL` env var (default `claude-sonnet-5`).
+2. **Claude workload identity on `ronin_puppet`**. Set the Actions variables
+   `ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_ORGANIZATION_ID`,
+   `ANTHROPIC_SERVICE_ACCOUNT_ID`, and `ANTHROPIC_WORKSPACE_ID` for the rule
+   bound to `refs/heads/master`. If Claude is unavailable, the change still
+   flows with an error-shaped `ai_summary`. Change the model via the `MODEL`
+   env var (default `claude-sonnet-5`).
 
-2. ⚠️ **App must be installed on the _target_ repo `relops-herald`.** The
+3. ⚠️ **App must be installed on the _target_ repo `relops-herald`.** The
    dispatch is `POST /repos/mozilla-platform-ops/relops-herald/dispatches`, so
    the token minted by `create-github-app-token` needs **Contents:write on
    `relops-herald`** — which means the app has to be installed there.
@@ -50,12 +52,10 @@ python build_event.py --entities entities.json --ai ai_summary.json
 python map_entities.py --self-check
 ```
 
-## Buildout
+## Workflow trigger
 
-`report.yml` is scoped to the **`herald-reporter-dev`** branch during
-development (plus `workflow_dispatch` for manual runs), so it does not fire on
-real merges to `master`. When the reporter is ready, change
-`branches: [herald-reporter-dev]` → `[master]`.
+`report.yml` runs on pushes to `master` and accepts manual dispatches on `master`,
+matching the reporter's federation rule.
 
 ## Open items
 

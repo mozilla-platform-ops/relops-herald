@@ -3,6 +3,32 @@
 Every change across all mac worker pools, maintained by RelOps Herald. Newest first.
 
 <!-- HERALD:ENTRIES -->
+<!-- herald:commit=984d241461ce7b8b3c7b4408e7cfd4ce915f01ce -->
+## feat(mac signers): Bug 2104583 report failed periodic Puppet runs to Sentry (#1572)
+
+[`984d241461ce`](https://github.com/mozilla-platform-ops/ronin_puppet/commit/984d241461ce7b8b3c7b4408e7cfd4ce915f01ce) · 2026-12-14T08:24:21-07:00 · @hneiva · [PR #1572](https://github.com/mozilla-platform-ops/ronin_puppet/pull/1572)
+
+Adds a new `macos_sentry_cli` module and `sentry_cli` profile that installs sentry-cli and writes a DSN file (`/etc/sentry_dsn`), and includes the profile on all mac_v4_signing roles (adhoc, dep, dep_vms, ff_ent_prod, ff_prod, tb_prod, vpn_prod). The periodic Puppet run script (`puppet-darwin-run-puppet.sh.erb`) now tracks failure stage/exit code/sha and reports failed updates or applies to Sentry via sentry-cli with a timeout and best-effort delivery, and also fixes exit-code handling for `--detailed-exitcodes` (0/2 success) when checking for logged errors. CircleCI kitchen config adds a test Sentry DSN secret.
+
+Entities:
+  - role: `mac_v4_signing_adhoc`
+  - role: `mac_v4_signing_dep`
+  - role: `mac_v4_signing_dep_vms`
+  - role: `mac_v4_signing_ff_ent_prod`
+  - role: `mac_v4_signing_ff_prod`
+  - role: `mac_v4_signing_tb_prod`
+  - role: `mac_v4_signing_vpn_prod`
+
+Files:
+  - `modules/roles_profiles/manifests/roles/mac_v4_signing_adhoc.pp`
+  - `modules/roles_profiles/manifests/roles/mac_v4_signing_dep.pp`
+  - `modules/roles_profiles/manifests/roles/mac_v4_signing_dep_vms.pp`
+  - `modules/roles_profiles/manifests/roles/mac_v4_signing_ff_ent_prod.pp`
+  - `modules/roles_profiles/manifests/roles/mac_v4_signing_ff_prod.pp`
+  - `modules/roles_profiles/manifests/roles/mac_v4_signing_tb_prod.pp`
+  - `modules/roles_profiles/manifests/roles/mac_v4_signing_vpn_prod.pp`
+
+Tags: `sentry` `monitoring` `macos` `puppet` `new-module`
 <!-- herald:commit=e21cbf33533305851b0c93ac9249650b5c24b1a4 -->
 ## reprovision_runner: point m4-81 at Hangar's dedicated runner frontend (#1277)
 

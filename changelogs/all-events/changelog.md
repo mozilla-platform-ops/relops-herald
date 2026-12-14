@@ -11,6 +11,12 @@ Every change we collect across all reporter repos, maintained by RelOps Herald. 
 |---|---|---|---|
 | 15:24 | Report failed periodic Puppet runs on mac signers to Sentry (Bug 2104583) | `mac_v4_signing_adhoc`, `mac_v4_signing_dep`, +5 more | [`984d241`](https://github.com/mozilla-platform-ops/ronin_puppet/commit/984d241461ce7b8b3c7b4408e7cfd4ce915f01ce) · @hneiva<!-- herald:commit=984d241461ce7b8b3c7b4408e7cfd4ce915f01ce --> |
 
+### 🐧 Linux workers
+
+| Time (UTC) | Change&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Worker pools&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Commit&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+|---|---|---|---|
+| 23:10 | Limit xvfb APT update to once a day using a stamp file | — | [`8d8de23`](https://github.com/mozilla-platform-ops/ronin_puppet/commit/8d8de23de52b3d518969ce75fdd1d82a39c4f562) · @aerickson<!-- herald:commit=8d8de23de52b3d518969ce75fdd1d82a39c4f562 --> |
+
 ## Dec 11, 2026
 
 ### Other

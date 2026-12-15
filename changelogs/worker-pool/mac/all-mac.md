@@ -3,6 +3,22 @@
 Every change across all mac worker pools, maintained by RelOps Herald. Newest first.
 
 <!-- HERALD:ENTRIES -->
+<!-- herald:commit=d815e3ff11b4805f101c43ef77f55d8cc5a822b9 -->
+## Reset root's LaunchServices db on 1015 testers when it passes 60 MB (#1576)
+
+[`d815e3ff11b4`](https://github.com/mozilla-platform-ops/ronin_puppet/commit/d815e3ff11b4805f101c43ef77f55d8cc5a822b9) · 2026-12-15T14:47:00-05:00 · @rcurranmoz · [PR #1576](https://github.com/mozilla-platform-ops/ronin_puppet/pull/1576)
+
+Adds a `reset_threshold_mb` option to the `macos_lsdb` module, with a new `lsdb-reset.sh` script that checks root's LaunchServices database size and moves it aside plus reboots once it exceeds the threshold, preventing stale per-task Firefox.app registrations from stalling `runningboardd` and process launches. The `gecko_t_osx_1015_r8` and `gecko_t_osx_1015_r8_staging` roles now include the `macos_lsdb` profile and set `lsdb_reset_threshold_mb: 60` in Hiera.
+
+Entities:
+  - role: `gecko_t_osx_1015_r8`
+  - role-hiera: `gecko_t_osx_1015_r8`
+
+Files:
+  - `data/roles/gecko_t_osx_1015_r8.yaml`
+  - `modules/roles_profiles/manifests/roles/gecko_t_osx_1015_r8.pp`
+
+Tags: `macos` `puppet` `hiera` `launchservices` `reliability`
 <!-- herald:commit=984d241461ce7b8b3c7b4408e7cfd4ce915f01ce -->
 ## feat(mac signers): Bug 2104583 report failed periodic Puppet runs to Sentry (#1572)
 

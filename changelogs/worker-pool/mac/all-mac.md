@@ -3,6 +3,20 @@
 Every change across all mac worker pools, maintained by RelOps Herald. Newest first.
 
 <!-- HERALD:ENTRIES -->
+<!-- herald:commit=869ac16f4ff9c9f444a7cecbddb8d6b0d4c3cd5f -->
+## gecko_t_osx_1015_r8: generic-worker 119.0.0 (Catalina build), multiuser-static (#1579)
+
+[`869ac16f4ff9`](https://github.com/mozilla-platform-ops/ronin_puppet/commit/869ac16f4ff9c9f444a7cecbddb8d6b0d4c3cd5f) · 2026-12-17T15:18:50+01:00 · @petemoore · [PR #1579](https://github.com/mozilla-platform-ops/ronin_puppet/pull/1579)
+
+Updates gecko_t_osx_1015_r8 to generic-worker 119.0.0 using the darwin-amd64-catalina build (since Go 1.25+ binaries don't run on macOS 10.15), and switches the worker engine from `simple` to `multiuser-static`. Adds adhoc signing of `start-worker` and `generic-worker-multiuser` so cdhash-anchored TCC grants aren't skipped, and updates the sudoers integration test since worker-runner now runs as a root LaunchDaemon (no longer needing the cltbld `run-puppet.sh` sudo grant).
+
+Entities:
+  - role-hiera: `gecko_t_osx_1015_r8`
+
+Files:
+  - `data/roles/gecko_t_osx_1015_r8.yaml`
+
+Tags: `puppet` `hiera` `taskcluster` `generic-worker` `macos` `security`
 <!-- herald:commit=c11a2135959bf3d33b0805fc7654590ba791d64f -->
 ## mac builders: generic-worker 118.0.0 on level 3 (wave 2) (#1577)
 

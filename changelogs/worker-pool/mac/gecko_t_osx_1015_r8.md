@@ -3,6 +3,17 @@
 Changelog for the `gecko_t_osx_1015_r8` mac worker pool (role + role Hiera), maintained by RelOps Herald. Newest entries first.
 
 <!-- HERALD:ENTRIES -->
+<!-- herald:commit=869ac16f4ff9c9f444a7cecbddb8d6b0d4c3cd5f -->
+## gecko_t_osx_1015_r8: generic-worker 119.0.0 (Catalina build), multiuser-static (#1579)
+
+[`869ac16f4ff9`](https://github.com/mozilla-platform-ops/ronin_puppet/commit/869ac16f4ff9c9f444a7cecbddb8d6b0d4c3cd5f) · 2026-12-17T15:18:50+01:00 · @petemoore · [PR #1579](https://github.com/mozilla-platform-ops/ronin_puppet/pull/1579)
+
+Updates gecko_t_osx_1015_r8 to generic-worker 119.0.0 using the darwin-amd64-catalina build (since Go 1.25+ binaries don't run on macOS 10.15), and switches the worker engine from `simple` to `multiuser-static`. Adds adhoc signing of `start-worker` and `generic-worker-multiuser` so cdhash-anchored TCC grants aren't skipped, and updates the sudoers integration test since worker-runner now runs as a root LaunchDaemon (no longer needing the cltbld `run-puppet.sh` sudo grant).
+
+Files:
+  - `data/roles/gecko_t_osx_1015_r8.yaml`
+
+Tags: `puppet` `hiera` `taskcluster` `generic-worker` `macos` `security`
 <!-- herald:commit=d815e3ff11b4805f101c43ef77f55d8cc5a822b9 -->
 ## Reset root's LaunchServices db on 1015 testers when it passes 60 MB (#1576)
 

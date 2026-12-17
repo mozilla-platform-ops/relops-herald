@@ -3,6 +3,20 @@
 Every change across all mac worker pools, maintained by RelOps Herald. Newest first.
 
 <!-- HERALD:ENTRIES -->
+<!-- herald:commit=fe128af410841d96d3c981314ac7352a224c3173 -->
+## gecko-1-b-osx-arm64: raise disk floor to 120 GiB (#1587)
+
+[`fe128af41084`](https://github.com/mozilla-platform-ops/ronin_puppet/commit/fe128af410841d96d3c981314ac7352a224c3173) · 2026-12-17T13:17:46-05:00 · @rcurranmoz · [PR #1587](https://github.com/mozilla-platform-ops/ronin_puppet/pull/1587)
+
+Increased `required_disk_space_mb` from 61440 (60 GiB) to 122880 (120 GiB) for the gecko_1_b_osx_arm64 role, with a comment noting CaR symbol builds peak around 92.5 GiB (bug 2050872) and the change requires generic-worker >= 103.0.1 for directory cache eviction.
+
+Entities:
+  - role-hiera: `gecko_1_b_osx_arm64`
+
+Files:
+  - `data/roles/gecko_1_b_osx_arm64.yaml`
+
+Tags: `hiera` `role` `gecko` `worker-runner` `disk-space`
 <!-- herald:commit=869ac16f4ff9c9f444a7cecbddb8d6b0d4c3cd5f -->
 ## gecko_t_osx_1015_r8: generic-worker 119.0.0 (Catalina build), multiuser-static (#1579)
 
